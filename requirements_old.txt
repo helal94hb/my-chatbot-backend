@@ -1,0 +1,14 @@
+# requirements.txt
+
+fastapi[all]
+uvicorn[standard]
+sqlalchemy
+psycopg2-binary # For PostgreSQL
+python-dotenv
+pydantic-settings
+numpy
+openai
+sentence-transformers # <--- Add this
+scikit-learn # <--- Add this (for cosine_similarity)
+# Add neo4j driver if needed for content loading
+# neo4j
