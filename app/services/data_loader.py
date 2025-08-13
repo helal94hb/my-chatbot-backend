@@ -42,7 +42,10 @@ async def load_chunk_content_map(
         RETURN c.id AS chunk_key,
                c.content AS content,
                elementId(p) AS page_element_id,
-               p.original_file AS original_file
+               p.original_file AS original_file,
+               p.page_type as page_type,
+               p.module_cluster as module_cluster,
+               p.module_name as module_name
         """
         
         id_list = [str(id_val) for id_val in required_chunk_ids] if required_chunk_ids else []
@@ -61,7 +64,10 @@ async def load_chunk_content_map(
                 content_map[chunk_key] = data.get("content", "")
                 metadata_map[chunk_key] = {
                     'page_element_id': data.get("page_element_id"),
-                    'original_file': data.get("original_file")
+                    'original_file': data.get("original_file"),
+                    'page_type': data.get("page_type"),
+                    'module_cluster': data.get("module_cluster"),
+                    'module_name': data.get("module_name")
                 }
 
     except Neo4jError as ne:

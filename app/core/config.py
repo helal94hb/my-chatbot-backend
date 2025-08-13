@@ -24,7 +24,7 @@ class Settings(BaseSettings):
     
     RERANKER_MODEL_PATH: str = "data/best_expert_judge_cross_encoder.pt" # Or the exact name of your saved .pt file
     RERANKER_MODEL_NAME: str = "bert-base-uncased" # The base model used in your training script
-    RERANKER_SCORE_THRESHOLD: float = 0.3000
+    RERANKER_SCORE_THRESHOLD: float = 1
     
     BACKEND_CORS_ORIGINS: Union[str, List[AnyHttpUrl]] = "http://localhost:5173"
 

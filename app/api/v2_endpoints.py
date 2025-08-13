@@ -30,9 +30,9 @@ logger = logging.getLogger(__name__)
 router = APIRouter()
 
 # --- Constants ---
-CONTEXT_CHUNK_COUNT = 200
+CONTEXT_CHUNK_COUNT = 30
 # --- MODIFIED: TOTAL_RETRIEVAL_COUNT is now the number of candidates for the re-ranker ---
-RERANK_CANDIDATE_COUNT = 200
+RERANK_CANDIDATE_COUNT = 100
 
 # --- Startup Event (Loads data into state) ---
 @router.on_event("startup")
@@ -167,9 +167,14 @@ async def handle_v2_query(
                 chunk_text = state.chunk_content_map.get(str(chunk_id))
                 if chunk_text:
                     candidate_chunks.append({"id": str(chunk_id), "text": chunk_text})
-
+            
+              ### MODIFIED: Step 3 now passes the candidate chunks and the full metadata map to the re-ranker service ###
             # 3. RE-RANK: Use the more powerful Cross-Encoder model to re-rank the candidates
-            reranked_chunks = reranker_service.rerank_chunks(query=request.query, chunks=candidate_chunks)
+            reranked_chunks = reranker_service.rerank_chunks(
+                query=request.query,
+                chunks=candidate_chunks,  # Pass the list of candidate chunks from step 1
+                metadata_map=state.chunk_metadata_map  # Pass the full metadata map
+            )
 
             # 4. DYNAMIC FILTERING: Select final chunks based on the optimal score threshold
             if reranked_chunks:
